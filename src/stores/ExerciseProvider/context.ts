@@ -20,7 +20,7 @@ export const exercises_raw: Record<string,
         selected_weights: {},
     },
     tricep: {
-        weights: dumbells,
+        weights: blocks,
         group: 'arms',
         selected_weights: {},
     },
@@ -66,6 +66,7 @@ export type ExerciseContextType = {
     addSetsOnExercise: (name: string, weight: number, by?: number) => void
     getCurrentSet: (name: string, weight: number) => number
     getCurrentVolume: (name: string) => number
+    saveToLocalStorage: () => void
 }
 
 export const ExerciseContext = createContext<ExerciseContextType>({
@@ -80,5 +81,6 @@ export const ExerciseContext = createContext<ExerciseContextType>({
     addRepsOnExercise: () => { },
     addSetsOnExercise: () => { },
     getCurrentSet: () => 0,
-    getCurrentVolume: () => 0
+    getCurrentVolume: () => 0,
+    saveToLocalStorage: () => { }
 });

@@ -72,6 +72,10 @@ export default function Provider({ children }: { children: React.ReactNode }) {
             .map(([w, d]) => Number(w) * d.reps * d.sets)
             .reduce((a, b) => a + b, 0);
     }
+    const saveToLocalStorage = () => {
+        const data = selectedExercise
+        localStorage.setItem('exercises', JSON.stringify(data))
+    }
     const output: ExerciseContextType = {
         exercises,
         selectedExercise,
@@ -84,7 +88,8 @@ export default function Provider({ children }: { children: React.ReactNode }) {
         addRepsOnExercise,
         addSetsOnExercise,
         getCurrentSet,
-        getCurrentVolume
+        getCurrentVolume,
+        saveToLocalStorage
     }
     return <ExerciseContext.Provider value={output}>{children}</ExerciseContext.Provider>;
 }
