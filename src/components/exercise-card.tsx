@@ -20,7 +20,7 @@ export default function ExerciseCard({ name, exercise }: { name: string, exercis
             </header>
             <div>
                 <div className="bg-gray-800 p-5 rounded-2xl">
-                    {Object.keys(exercise[name].selected_weights).length > 0 ?
+                    {Object.keys(exercise[name]!.selected_weights).length > 0 ?
                         <table className="w-full">
                             <thead>
                                 <tr>
@@ -30,7 +30,7 @@ export default function ExerciseCard({ name, exercise }: { name: string, exercis
                                 </tr>
                             </thead>
                             {
-                                Object.keys(exercise[name].selected_weights).map(Number).map((weight) =>
+                                Object.keys(exercise[name]!.selected_weights).map(Number).map((weight) =>
                                     <tbody key={weight}>
                                         <WeightBar key={weight} name={name} exercise={exercise} weight={weight} />
                                     </tbody>
