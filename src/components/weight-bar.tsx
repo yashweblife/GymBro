@@ -1,5 +1,6 @@
 import { useContext } from "react";
-import { type ExercisesType, ExerciseContext } from "../stores/ExerciseProvider";
+import { ExerciseContext } from "../stores/ExerciseProvider";
+import type { ExercisesType } from "../stores/ExerciseProvider/context";
 import Counter from "./counter";
 
 export default function WeightBar({name, exercise, weight}:{name:string, exercise:ExercisesType, weight:number}) {
@@ -9,10 +10,10 @@ export default function WeightBar({name, exercise, weight}:{name:string, exercis
             <td>{weight}</td>
             <td>
                 <Counter value={exercise[name].selected_weights[weight].reps} add={() => {
-                    addRepsOnExercise(name, weight, 1)
+                    addRepsOnExercise(name, weight, 5)
                 }}
                     sub={() => {
-                        addRepsOnExercise(name, weight, -1)
+                        addRepsOnExercise(name, weight, -5)
                     }}
                 />
             </td>
