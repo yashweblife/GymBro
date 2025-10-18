@@ -3,7 +3,7 @@ import { ExerciseContext } from "../stores/ExerciseProvider";
 import Toggle from "./toggle";
 
 export default function WeightsPicker({name, weights}:{name:string, weights:number[]}) {
-    const {toggleWeight} = useContext(ExerciseContext);
+    const {toggleWeight, selectedExercise} = useContext(ExerciseContext);
     return (
         <div
             className="p-5 bg-gray-800 rounded-md flex flex-col gap-5"
@@ -18,6 +18,7 @@ export default function WeightsPicker({name, weights}:{name:string, weights:numb
                             key={weight}
                         >
                             <Toggle
+                                initialState={ selectedExercise[name]!.selected_weights[weight]?true:false }
                                 click={() => { toggleWeight(name,weight) }}
                             >{weight}</Toggle>
                         </div>
