@@ -1,0 +1,60 @@
+import { useContext } from "react";
+import { Link } from "react-router-dom";
+import Toggle from "../components/toggle";
+import WeightsPicker from "../components/weights-picker";
+import { ExerciseContext } from "../stores/ExerciseProvider";
+
+
+export default function Page() {
+    const { exercises,toggleExercise, selectedExercise } = useContext(ExerciseContext);
+    return (
+        <div>
+            <header
+                className='p-5 font-bold text-2xl text-center'
+            >
+                <h1>The Gym App</h1>
+            </header>
+            <div
+                className="flex flex-wrap gap-5 justify-center"
+            >
+                {
+                    Object.keys(exercises).map((key) =>
+                        <div key={key}>
+                            <Toggle
+                                click={() => toggleExercise(key)}
+                            >{key.toUpperCase()}</Toggle>
+                        </div>
+                    )
+                }
+            </div>
+            {
+                Object.keys(selectedExercise).length > 0 &&
+                <div
+                    className="p-5 flex flex-col gap-5"
+                >
+                    <h2>
+                        Configure Weights For Selected Exercises
+                    </h2>
+                    {
+                        Object.keys(selectedExercise).map((key) =>
+                            <WeightsPicker
+                                key={key}
+                                name={key}
+                                weights={selectedExercise[key].weights}
+                            />
+                        )
+                    }
+                    <nav>
+                        <Link
+                            to="/exercises"
+                            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
+                        >
+                            Proceed To Exercises
+                        </Link>
+                    </nav>
+                </div>
+
+            }
+        </div>
+    )
+}
