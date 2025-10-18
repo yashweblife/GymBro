@@ -21,6 +21,7 @@ export default function Page() {
                     Object.keys(exercises).map((key) =>
                         <div key={key}>
                             <Toggle
+                                initialState={selectedExercise[key]?true:false}
                                 click={() => toggleExercise(key)}
                             >{key.toUpperCase()}</Toggle>
                         </div>
@@ -40,7 +41,7 @@ export default function Page() {
                             <WeightsPicker
                                 key={key}
                                 name={key}
-                                weights={selectedExercise[key].weights}
+                                weights={selectedExercise[key]!.weights}
                             />
                         )
                     }
