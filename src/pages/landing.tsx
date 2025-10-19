@@ -12,7 +12,7 @@ export default function Page() {
         <div>
             <header>
                 <h1
-                    className='p-5 font-bold text-xl text-center'
+                    className='p-5 font-bold text-xl text-center md:text-5xl'
                 >
                     The Gym App
                 </h1>
@@ -36,24 +36,26 @@ export default function Page() {
                 <div
                     className="p-3 5 flex flex-col gap-3"
                 >
-                    <h2 className="font-bold text-md text-center">
+                    <h2 className="font-bold text-md text-center md:text-3xl">
                         Configure Weights For Selected Exercises
                     </h2>
-                    {
-                        Object.keys(selectedExercise).map((key) =>
-                            <WeightsPicker
-                                key={key}
-                                name={key}
-                                weights={selectedExercise[key]!.weights}
-                            />
-                        )
-                    }
+                    <div className="flex flex-wrap gap-3 p-3 5 flex-col md:flex-row md:justify-center">
+                        {
+                            Object.keys(selectedExercise).map((key) =>
+                                <WeightsPicker
+                                    key={key}
+                                    name={key}
+                                    weights={selectedExercise[key]!.weights}
+                                />
+                            )
+                        }
+                    </div>
                     <nav
                         className="flex justify-center"
                     >
                         <Link
                             to="/exercises"
-                            className="bg-blue-500 text-center hover:bg-blue-700 text-white font-bold py-2 px-4 w-full rounded-full"
+                            className="bg-blue-500 text-center hover:bg-blue-700 text-white font-bold py-2 px-4 w-full rounded-full md:w-[300px]"
                         >
                             Proceed To Exercises
                         </Link>
