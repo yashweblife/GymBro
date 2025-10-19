@@ -67,6 +67,7 @@ export type ExerciseContextType = {
     getCurrentSet: (name: string, weight: number) => number
     getCurrentVolume: (name: string) => number
     saveToLocalStorage: () => void
+    getFromLocalStorage: () => void
 }
 
 export const ExerciseContext = createContext<ExerciseContextType>({
@@ -82,5 +83,6 @@ export const ExerciseContext = createContext<ExerciseContextType>({
     addSetsOnExercise: () => { },
     getCurrentSet: () => 0,
     getCurrentVolume: () => 0,
-    saveToLocalStorage: () => { }
+    saveToLocalStorage: () => { },
+    getFromLocalStorage: () => { },
 });
