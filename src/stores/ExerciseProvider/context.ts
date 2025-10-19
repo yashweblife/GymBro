@@ -3,12 +3,12 @@ import { createContext } from "react"
 const dumbells = [5, 7.5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
 const blocks = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
 
-export const exercises_raw: Record<string, 
-{
-    selected_weights: Record<number,{ reps: number, sets: number }>,
-    weights: number[],
-    group: string,
-}> = {
+export const exercises_raw: Record<string,
+    {
+        selected_weights: Record<number, { reps: number, sets: number }>,
+        weights: number[],
+        group: string,
+    }> = {
     forearm: {
         weights: dumbells,
         group: 'arms',
