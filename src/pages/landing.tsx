@@ -34,7 +34,7 @@ export default function Page() {
             {
                 Object.keys(selectedExercise).length > 0 &&
                 <div
-                    className="p-5 flex flex-col gap-5"
+                    className="p-3 5 flex flex-col gap-3"
                 >
                     <h2 className="font-bold text-md text-center">
                         Configure Weights For Selected Exercises
