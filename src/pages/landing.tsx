@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Toggle from "../components/toggle";
 import WeightsPicker from "../components/weights-picker";
@@ -6,7 +6,8 @@ import { ExerciseContext } from "../stores/ExerciseProvider";
 
 
 export default function Page() {
-    const { exercises,toggleExercise, selectedExercise } = useContext(ExerciseContext);
+    const { exercises,toggleExercise, selectedExercise,getFromLocalStorage } = useContext(ExerciseContext);
+    useEffect(()=>{getFromLocalStorage()},[])
     return (
         <div>
             <header
@@ -15,7 +16,7 @@ export default function Page() {
                 <h1>The Gym App</h1>
             </header>
             <div
-                className="flex flex-wrap gap-5 justify-center"
+                className="flex flex-wrap gap-2 p-2 justify-center"
             >
                 {
                     Object.keys(exercises).map((key) =>
@@ -45,10 +46,12 @@ export default function Page() {
                             />
                         )
                     }
-                    <nav>
+                    <nav
+                        className="flex justify-center"
+                    >
                         <Link
                             to="/exercises"
-                            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
+                            className="bg-blue-500 text-center hover:bg-blue-700 text-white font-bold py-2 px-4 w-full rounded-full"
                         >
                             Proceed To Exercises
                         </Link>
