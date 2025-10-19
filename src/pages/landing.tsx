@@ -34,7 +34,7 @@ export default function Page() {
                 <div
                     className="p-5 flex flex-col gap-5"
                 >
-                    <h2 className="font-bold text-2xl text-center">
+                    <h2 className="font-bold text-md text-center">
                         Configure Weights For Selected Exercises
                     </h2>
                     {
