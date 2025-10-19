@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "start": "ts-node ./server/server.ts",
+    "dev:client": "vite",
+    "dev:server": "nodemon --watch server --exec ts-node server/index.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "start": "node dist/server/server.js",
     "preview": "vite preview"
   },
   "dependencies": {
