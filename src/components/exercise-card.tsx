@@ -7,7 +7,7 @@ export default function ExerciseCard({ name, exercise }: { name: string, exercis
     const { getCurrentVolume } = useContext(ExerciseContext);
     return (
         <div
-            className="p-5 bg-gray-950 rounded-lg flex flex-col gap-5"
+            className="p-5 bg-gray-950 rounded-3xl flex flex-col gap-2 md:w-[450px]"
         >
             <header className="flex justify-between px-2">
                 <h2>
@@ -19,7 +19,7 @@ export default function ExerciseCard({ name, exercise }: { name: string, exercis
 
             </header>
             <div>
-                <div className="bg-gray-800 p-5 rounded-2xl">
+                <div className="bg-gray-800 p-2 rounded-2xl md:h-max">
                     {Object.keys(exercise[name]!.selected_weights).length > 0 ?
                         <table className="w-full">
                             <thead>
