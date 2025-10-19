@@ -75,6 +75,14 @@ export default function Provider({ children }: { children: React.ReactNode }) {
     const saveToLocalStorage = () => {
         const data = selectedExercise
         localStorage.setItem('exercises', JSON.stringify(data))
+        localStorage.setItem('metadata', JSON.stringify({ last_save_date: new Date() }))
+    }
+    const getFromLocalStorage = () => {
+        const data = localStorage.getItem('exercises')
+        if (data === null) return
+        if (data) {
+            setSelectedExercise(JSON.parse(data))
+        }
     }
     const output: ExerciseContextType = {
         exercises,
@@ -89,7 +97,8 @@ export default function Provider({ children }: { children: React.ReactNode }) {
         addSetsOnExercise,
         getCurrentSet,
         getCurrentVolume,
-        saveToLocalStorage
+        saveToLocalStorage,
+        getFromLocalStorage
     }
     return <ExerciseContext.Provider value={output}>{children}</ExerciseContext.Provider>;
 }
