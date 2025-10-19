@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "outDir": "dist/server",
+    "rootDir": "server",
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "esModuleInterop": false,
+    "allowSyntheticDefaultImports": false,
+    "strict": true,
+    "resolveJsonModule": true,
+    "isolatedModules": false
+  },
+  "include": ["server/**/*"]
+}
