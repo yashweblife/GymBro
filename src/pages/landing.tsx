@@ -6,14 +6,16 @@ import { ExerciseContext } from "../stores/ExerciseProvider";
 
 
 export default function Page() {
-    const { exercises,toggleExercise, selectedExercise,getFromLocalStorage } = useContext(ExerciseContext);
-    useEffect(()=>{getFromLocalStorage()},[])
+    const { exercises, toggleExercise, selectedExercise, getFromLocalStorage } = useContext(ExerciseContext);
+    useEffect(() => { getFromLocalStorage() }, [])
     return (
         <div>
-            <header
-                className='p-5 font-bold text-2xl text-center'
-            >
-                <h1>The Gym App</h1>
+            <header>
+                <h1
+                    className='p-5 font-bold text-xl text-center'
+                >
+                    The Gym App
+                </h1>
             </header>
             <div
                 className="flex flex-wrap gap-2 p-2 justify-center"
@@ -22,7 +24,7 @@ export default function Page() {
                     Object.keys(exercises).map((key) =>
                         <div key={key}>
                             <Toggle
-                                initialState={selectedExercise[key]?true:false}
+                                initialState={selectedExercise[key] ? true : false}
                                 click={() => toggleExercise(key)}
                             >{key.toUpperCase()}</Toggle>
                         </div>
