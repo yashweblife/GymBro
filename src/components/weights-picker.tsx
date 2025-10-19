@@ -6,11 +6,11 @@ export default function WeightsPicker({ name, weights }: { name: string, weights
     const { toggleWeight, selectedExercise } = useContext(ExerciseContext);
     return (
         <div
-            className="p-1 bg-gray-800 rounded-md flex flex-col gap-1"
+            className="p-1 bg-gray-800 rounded-md flex flex-col gap-1 md:max-w-[350px] md:gap-3 md:p-5"
         >
             <h3 className="font-bold text-center">{name.toUpperCase()}</h3>
             <div
-                className="flex flex-wrap gap-2 justify-center"
+                className="flex flex-wrap gap-2 justify-center md:gap-5"
             >
                 {
                     weights.map((weight) =>
